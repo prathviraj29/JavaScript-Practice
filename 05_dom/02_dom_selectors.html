@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Selectors</title>
+</head>
+
+<body style="background-color: #212121; color: #fff;">
+
+    <h1 id="heading">Learning DOM Selectors</h1>
+
+    <p class="para">JavaScript is interesting.</p>
+    <p class="para">Learning DOM step by step.</p>
+
+    <h2 class="sub-heading">DOM Practice</h2>
+
+    <ul>
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JavaScript</li>
+    </ul>
+
+</body>
+
+<script>
+
+// - - - - - - - - - - getElementById() - - - - - - - - - - 
+
+// ID ke through html element select karna, 
+
+const heading = document.getElementById("heading");          // ye matching ID wala element return karta hai.
+
+console.log(heading);
+
+
+// - - - - - - - - - - getElementsByClassName() - - - - - - - - - - 
+
+// class name ke through HTML elements select karna, ye matching elements ka HTMLCollection return karta hai.
+
+const paragraphs = document.getElementsByClassName("para");
+
+console.log(paragraphs);
+
+
+// - - - - - - - - - - getElementsByTagName() - - - - - - - - - - 
+
+const headings = document.getElementsByTagName("h1");          // html tag name ke through elements select karna.
+
+console.log(headings);
+
+
+// - - - - - - - - - - querySelector() - - - - - - - - - - 
+
+const firstPara = document.querySelector(".para");          // CSS selector ki help se pehla matching element select karna.
+
+console.log(firstPara);
+
+
+// - - - - - - - - - - querySelectorAll() - - - - - - - - - - 
+
+// CSS selector ki help se saare matching elements select karna, ye NodeList return karta hai.
+
+const allPara = document.querySelectorAll(".para");
+
+console.log(allPara);
+
+
+// - - - - - NODELIST VS HTMLCOLLECTION - - - - - - - - - - 
+
+// HTMLCollection aur NodeList dono multiple elements ko represent karne wale collection objects hain.
+
+console.log(paragraphs);          // HTMLCollection example
+
+console.log(allPara);          // NodeList example
+
+</script>
+
+</html>
