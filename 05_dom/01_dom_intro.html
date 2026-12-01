@@ -1,5 +1,23 @@
 
-// - - - - - INTRODUCTION TO DOM - - - - - - - - - - 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Introduction</title>
+</head>
+
+<body style="background-color: #212121; color: #fff;">
+
+    <h1>Introduction to DOM</h1>
+    <p>Learning JavaScript DOM</p>
+
+</body>
+
+<script>
+
+// - - - - - - - - - - INTRODUCTION TO DOM - - - - - - - - - -
 
 // DOM stands for Document Object Model
 
@@ -8,7 +26,7 @@
 // javaScript DOM ki help se HTML elements ko access, modify, create aur remove kar sakti hai. 
 
 
-// - - - - - - - - - - WINDOW OBJECT - - - - - - - - - - 
+// - - - - - - - - - - WINDOW OBJECT - - - - - - - - - -
 
 // window browser ka global object hai.
 // iske through hum browser ki properties aur features ko access kar sakte hain
@@ -23,7 +41,7 @@ console.log(window.location);          // current webpage ki location informatio
 console.log(window.history);          // browser ki browsing history access karna
 
 
-// - - - - - - - - - - DOCUMENT OBJECT - - - - - - - - - - 
+// - - - - - - - - - - DOCUMENT OBJECT - - - - - - - - - -
 
 // document current HTML webpage ko represent karta hai, iski help se hum HTML document ke elements ko access karte hain.
 
@@ -38,7 +56,7 @@ console.log(document.body);          // hTML document ka body section access kar
 console.log(document.documentElement);          // complete HTML element (html tag) access karna
 
 
-// - - - - - WINDOW VS DOCUMENT - - - - - - - - - - 
+// - - - - - - - - - - WINDOW VS DOCUMENT - - - - - - - - - -
 
 // window browser ka global object hai, or document current HTML page ko represent karta hai.
 
@@ -48,7 +66,7 @@ console.log(window.document);          // document, window object ki property ha
 console.log(window.document === document);  // true          // check karna ki window.document aur document same hain ya nahi
 
 
-// - - - - - DOM TREE - - - - - - - - - - 
+// - - - - - - - - - - DOM TREE - - - - - - - - - -
 
 // DOM Tree mein HTML elements parent-child relationship ke through connected hote hain.
 
@@ -59,7 +77,7 @@ console.log(document.head);  // head          // HTML ke head section ko access 
 console.log(document.body);  // body          // HTML ke body section ko access karna
 
 
-// - - - - - DOCUMENT INFORMATION - - - - - - - - - - 
+// - - - - - - - - - - DOCUMENT INFORMATION - - - - - - - - - - 
 
 
 console.log(document.URL);          // current webpage ka complete URL
@@ -68,3 +86,6 @@ console.log(document.domain);          // current webpage ka domain name
 
 console.log(document.lastModified);          // document last time kab modify hua tha
 
+</script>
+
+</html>
