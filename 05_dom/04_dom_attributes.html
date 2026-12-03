@@ -1,1 +1,90 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Attributes</title>
+
+    <style>
+        .highlight {
+            background-color: orange;
+            color: black;
+        }
+
+        .active {
+            border: 2px solid white;
+        }
+    </style>
+</head>
+
+<body style="background-color: #212121; color: #fff;">
+
+    <h1 id="heading" class="title">learning DOM attributes</h1>
+
+    <p id="para" class="text">javaScript DOM practice</p>
+
+    <a id="link" href="https://www.google.com" target="_blank">
+        Visit Google
+    </a>
+
+    <script>
+
+
+// - - - - - - - - - - getAttribute() - - - - - - - - - -
+
+const link = document.getElementById("link");
+
+console.log(link.getAttribute("href"));          // getAttribute() kisi HTML element ka attribute value return karta hai
+
+
+// - - - - - - - - - - setAttribute() - - - - - - - - - -
+
+link.setAttribute("href", "https://www.youtube.com");          // setAttribute() kisi HTML element ka attribute set ya update karta hai
+
+console.log(link.getAttribute("href"));          
+
+
+// - - - - - - - - - - removeAttribute() - - - - - - - - - -
+
+link.removeAttribute("target");          // removeAttribute() HTML element se specified attribute remove karta hai.
+
+
+// - - - - - - - - # - STYLE - # - - - - - - - -
+
+const heading = document.getElementById("heading");
+
+heading.style.color = "orange";                   // style property ki help se element ki CSS change kar sakte hain
+heading.style.fontSize = "35px";
+heading.style.backgroundColor = "black";
+
+
+// - - - - - - - - - - classList.add() - - - - - - - - - -
+
+heading.classList.add("highlight");          // classList.add() element mein ek ya multiple CSS classes add karta hai.
+
+
+// - - - - - - - - - - classList.remove() - - - - - - - - - -
+
+heading.classList.remove("title");          // classList.remove() element se specified CSS class remove karta hai.
+
+
+// - - - - - - - - - - classList.toggle() - - - - - - - - - -
+
+heading.classList.toggle("active");          // toggle() class ko remove karta hai agar wo already present ho, nahi hai toh add karta hai.
+
+
+// - - - - - - - - - - classList.contains() - - - - - - - - - -
+
+
+// Ye true ya false return karta hai.
+
+console.log(heading.classList.contains("highlight"));  // true          // contains() check karta hai ki specified CSS class present hai ya nahi.
+
+console.log(heading.classList.contains("title"));  // false
+
+    </script>
+
+</body>
+</html>
+
