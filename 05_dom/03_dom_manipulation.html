@@ -1,1 +1,72 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Manipulation</title>
+</head>
+
+<body style="background-color: #212121; color: #fff;">
+
+    <h1 id="heading">hello javaScript</h1>
+
+    <p id="para">learning DOM manipulation</p>
+
+    <div id="content">
+        <h2>welcome</h2>
+        <p>this is a paragraph.</p>
+    </div>
+
+    <div id="hidden">
+        visible Text
+        <span style="display: none;">hidden Text</span>
+    </div>
+
+    <script>
+
+
+// - - - - - - - - - - innerHTML - - - - - - - - - -
+
+const content = document.getElementById("content");
+
+console.log(content.innerHTML);          // innerHTML element ke andar ka HTML content return karta hai. iski help se HTML content bhi change kar sakte hain
+
+
+// - - - - - - - - - - innerText - - - - - - - - - -
+
+const heading = document.getElementById("heading");
+
+console.log(heading.innerText);          // innerText element ka rendered (visible) text return karta hai
+
+
+// - - - - - - - - - - textContent - - - - - - - - - -
+
+const hidden = document.getElementById("hidden");
+
+console.log(hidden.textContent);          // textContent element ke andar ka complete text return karta hai, including hidden text.
+
+
+// - - - - - CHANGING TEXT CONTENT - - - - - - - - - -
+
+const para = document.getElementById("para");
+
+para.textContent = "DOM is easy to learn!";          // textContent ki help se element ka text change kar sakte hain.
+
+
+// - - - - - CHANGING HTML CONTENT - - - - - - - - - -
+
+content.innerHTML = "<h2>new heading</h2><p>new paragraph</p>";          // innerHTML ki help se element ke andar HTML content add kar sakte hain.
+
+
+// - - - - - INNER TEXT VS TEXT CONTENT - - - - - - - - - -
+
+console.log(hidden.innerText);          // visible text
+
+console.log(hidden.textContent);          // visible & hidden text
+
+    </script>
+
+</body>
+</html>
+
