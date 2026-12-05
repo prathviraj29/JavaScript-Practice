@@ -1,1 +1,107 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Create and Remove Elements</title>
+
+    <style>
+        body {
+            background-color: #212121;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            border: 1px solid orange;
+            padding: 15px;
+            margin-top: 15px;
+        }
+
+        .item {
+            background-color: #333;
+            padding: 10px;
+            margin: 8px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>DOM Element Creation and Removal</h1>
+
+    <div class="container" id="container">
+        <h2>My List</h2>
+        <p class="item">HTML</p>
+        <p class="item">CSS</p>
+    </div>
+
+    <script>
+
+
+        // - - - - - Create Element - - - - - - - - - - 
+
+        const newElement = document.createElement("p");          // JS se naya HTML element create karna
+
+        console.log(newElement);
+
+
+        // - - - - - Add Content - - - - - - - - - - 
+
+        newElement.textContent = "rajaji";          // new element ke andar text add karna
+
+
+        // - - - - - Add Class - - - - - - - - - - 
+
+        newElement.classList.add("item");          // new element ko CSS class dena
+
+
+        // - - - - - Create and Append Another Element - - - - - - - - - - 
+
+        const container = document.querySelector("#container");          //  div element select karna
+
+        const newHeading = document.createElement("h3");          // naya h3 element create karna
+
+        newHeading.textContent = "maharaj ki jay hoo";          // usme text add karna
+        
+      
+// DOM mein element create karne se woh automatically webpage par nahi aata. Usko append(), appendChild() ya kisi similar method se DOM mein insert karna padta hai.
+
+        container.append(newHeading);          // element create karne ke baad usse webpage par add karna
+
+
+        // - - - - - Append Child - - - - - - - - - - 
+
+        container.appendChild(newElement);          // parent ke last mein new element add karna (in webpage)
+
+
+        // - - - - - Prepend - - - - - - - - - - 
+
+        const firstElement = document.createElement("p");
+
+        firstElement.textContent = "jay mahishmati";
+
+        firstElement.classList.add("item");
+
+        container.prepend(firstElement);          // parent ke starting mein element add karna
+
+
+        // - - - - - Remove Element - - - - - - - - - - 
+
+        const cssElement = document.querySelectorAll(".item")[1];
+
+        cssElement.remove();          // kisi element ko directly remove karna
+
+
+        // - - - - - Remove Child - - - - - - - - - - 
+
+        const htmlElement = document.querySelector(".item");
+
+        container.removeChild(htmlElement);          // parent ke through child element remove karna
+
+    </script>
+
+</body>
+</html>
+
