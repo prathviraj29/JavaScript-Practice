@@ -1,1 +1,78 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Traversal</title>
+
+    <style>
+        body {
+            background-color: #212121;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        .day {
+            padding: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Learning DOM Traversal</h1>
+
+    <div class="parent">
+        <div class="day">monday</div>
+        <div class="day">tuesday</div>
+        <div class="day">wednesday</div>
+        <div class="day">thursday</div>
+    </div>
+
+    <script>
+        
+        const parent = document.querySelector(".parent");          // select parent element
+
+        console.log(parent.parentElement);  // body          // kisi element ka parent access karna
+
+        console.log(parent.children);  // HTMLCollection          // parent ke saare child elements access karna
+
+
+        // - - - - - access children using index - - - - - - - - - - 
+
+        console.log(parent.children[0]);  // monday
+
+        console.log(parent.children[1]);  // tuesday
+
+
+         // - - - - - First and Last Element Child - - - - - - - - - - 
+
+        console.log(parent.firstElementChild);          // parent ka first child element
+
+        console.log(parent.lastElementChild);           // parent ka last child element
+
+
+        // - - - - - Next and Previous Sibling - - - - - - - - - - 
+
+        const dayTwo = parent.children[1];
+
+        console.log(dayTwo.nextElementSibling);  // wednesday              // current element ke next sibling ko access karna
+
+        console.log(dayTwo.previousElementSibling);  // monday          // Current element ke previous sibling ko access karna
+
+
+        // - - - - - Child Nodes - - - - - - - - - - 
+
+        console.log(parent.childNodes);  // NodeList           // text nodes, comments or elements sabko access karta hai
+
+
+        //  - - - - - Change style using traversal - - - - - - - - - - 
+
+        parent.children[1].style.color = "orange";
+
+    </script>
+
+</body>
+</html>
+
+
