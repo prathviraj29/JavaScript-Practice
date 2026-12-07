@@ -32,9 +32,8 @@ flowchart TD
     C --> D[Functions and Scope]
     D --> E[Control Flow]
     E --> F[DOM and Events]
-    F --> G[Modern JavaScript ES6+]
-    G --> H[Async JavaScript]
-    H --> I[Projects and Practice]
+    F --> G[Async JavaScript]
+    G --> H[Projects and Practice]
 ```
 
 ## Repository Structure
@@ -69,6 +68,14 @@ JavaScript-Practice/
 │   ├── 02_truthy_falsy.js
 │   ├── 03_loops.js
 │   └── 04_control_statements.js
+│
+├── 05_dom/
+│   ├── 01_dom_intro.html
+│   ├── 02_dom_selectors.html
+│   ├── 03_dom_manipulation.htm
+│   ├── 04_dom_attributes.html
+│   ├── 05_dom_traversal.html
+│   ├── 06_dom_create_remove.html
 │
 └── README.md
 ```
