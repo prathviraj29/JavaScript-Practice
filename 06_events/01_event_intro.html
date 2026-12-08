@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Event Introduction</title>
+</head>
+<body>
+
+    <h1>JavaScript Events</h1>
+
+    <button onclick="alert('Button Clicked!')">click me</button>          <!--  button click hone par alert show hoga  -->
+
+    <h2> click event </h2>
+
+    <button id="clickBtn">click event</button>
+
+    <h2> double click event </h2>
+
+    <button id="doubleClickBtn">double click me</button>
+
+    <h2> mouse over event </h2>
+
+    <p id="mouseText">move your mouse over this text.</p>
+
+
+    <script>
+
+
+        // - - - - - Click Event - - - - - - - - - - 
+
+        const clickBtn = document.querySelector("#clickBtn");
+
+        clickBtn.onclick = function() {              // button par click hone par function execute hoga
+            console.log("button clicked!");
+        };
+
+
+        // - - - - - Double Click Event - - - - - - - - - - 
+
+        const doubleClickBtn = document.querySelector("#doubleClickBtn");
+
+        doubleClickBtn.ondblclick = function() {            // button par double click hone par function execute hoga
+            console.log("button double clicked!");
+        };
+
+
+        // - - - - - Mouse Over Event - - - - - - - - - - 
+
+        const mouseText = document.querySelector("#mouseText");
+       
+        mouseText.onmouseover = function() {                  // mouse cursor paragraph ke upar aane par function execute hoga
+            console.log("mouse is over the text!");
+        };
+
+    </script>
+
+</body>
+</html>
