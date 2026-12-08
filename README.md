@@ -75,7 +75,7 @@ JavaScript-Practice/
 │   ├── 03_dom_manipulation.htm
 │   ├── 04_dom_attributes.html
 │   ├── 05_dom_traversal.html
-│   ├── 06_dom_create_remove.html
+│   └── 06_dom_create_remove.html
 │
 └── README.md
 ```
