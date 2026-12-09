@@ -1,1 +1,70 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Event Listeners</title>
+</head>
+<body>
+
+    <h1>JavaScript Event Listeners</h1>
+
+    <button id="clickBtn">Click Me</button>
+
+    <button id="multiBtn">Multiple Events</button>
+
+    <button id="removeBtn">Remove Event</button>
+
+    <button id="testBtn">Test Event</button>
+
+
+    <script>
+
+
+        // - - - - - Adding Event Listener - - - - - - - - - - 
+
+        const clickBtn = document.querySelector("#clickBtn");
+
+        clickBtn.addEventListener("click", function() {          // addEventListener() ka use kisi element par event attach karne ke liye hota hai
+            console.log("button clicked!");
+        });
+
+
+        // - - - - - Multiple Event Listeners - - - - - - - - - - 
+
+        const multiBtn = document.querySelector("#multiBtn");
+
+        multiBtn.addEventListener("click", function() {          // ek hi element par multiple event listeners add kar sakte hain 
+            console.log("first event listener");
+        });
+
+
+        multiBtn.addEventListener("click", function() {          
+            console.log("second event listener");
+        });
+
+
+        // - - - - - Removing Event Listener - - - - - - - - - - 
+
+        const removeBtn = document.querySelector("#removeBtn");
+        const testBtn = document.querySelector("#testBtn");
+
+        
+        function showMessage() {                                // test button ke click event ke liye function define karna
+            console.log("event listener is working!");
+        }
+
+        testBtn.addEventListener("click", showMessage);          // test button par event listener add karna
+
+        removeBtn.addEventListener("click", function() {                
+            testBtn.removeEventListener("click", showMessage);          // removeEventListener() se test button ka click event remove karna
+            console.log("event listener removed!");
+        });
+
+    </script>
+
+</body>
+</html>
+
+
