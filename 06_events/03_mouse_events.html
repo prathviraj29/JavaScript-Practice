@@ -1,1 +1,86 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Mouse Events</title>
+</head>
+<body>
+
+    <h1>JavaScript Mouse Events</h1>
+
+    <button id="clickBtn">click me</button>
+
+    <button id="doubleClickBtn">double click me</button>
+
+    <p id="mouseOver">move mouse over this paragraph</p>
+
+    <p id="mouseEnter">move mouse inside this paragraph</p>
+
+    <div id="mouseMove" style="width: 200px; height: 100px; background-color: lightblue;">
+        move mouse inside this box
+    </div>
+
+
+    <script>
+
+
+        // - - - - - Click Event - - - - - - - - - - 
+
+        const clickBtn = document.querySelector("#clickBtn");
+
+        clickBtn.addEventListener("click", function() {                // button par click karne se message print hoga
+            console.log("button clicked!");
+        });
+
+
+        // - - - - - Double Click Event - - - - - - - - - - 
+
+        const doubleClickBtn = document.querySelector("#doubleClickBtn");
+
+        doubleClickBtn.addEventListener("dblclick", function() {                   // button par double click karne se message print hoga
+            console.log("button double clicked!");
+        });
+
+
+        // - - - - - Mouse Over and Mouse Out Events - - - - - - - - - - 
+
+        const mouseOver = document.querySelector("#mouseOver");
+
+        mouseOver.addEventListener("mouseover", function() {          // mouse paragraph ke upar aane par message print hoga
+            console.log("mouse over!");
+        });
+
+        
+        mouseOver.addEventListener("mouseout", function() {          // mouse paragraph se bahar jaane par message print hoga
+            console.log("mouse out!");
+        });
+
+
+        // - - - - - Mouse Enter and Mouse Leave Events - - - - - - - - - - 
+
+        const mouseEnter = document.querySelector("#mouseEnter");
+
+        mouseEnter.addEventListener("mouseenter", function() {             // mouse element ke andar enter karne par event trigger hota hai
+            console.log("mouse enter!");
+        });
+
+        
+        mouseEnter.addEventListener("mouseleave", function() {             // mouse element se completely bahar jaane par event trigger hota hai
+            console.log("mouse leave!");
+        });
+
+
+        // - - - - - Mouse Move Event - - - - - - - - - - 
+
+        const mouseMove = document.querySelector("#mouseMove");
+
+        mouseMove.addEventListener("mousemove", function() {             // box ke andar mouse move karne par message print hoga
+            console.log("mouse moving!");
+        });
+
+    </script>
+
+</body>
+</html>
