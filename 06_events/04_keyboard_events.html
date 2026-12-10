@@ -1,1 +1,55 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Keyboard Events</title>
+</head>
+<body>
+
+    <h1>JavaScript Keyboard Events</h1>
+
+    <p>Press any key on your keyboard.</p>
+
+    <input type="text" id="inputBox" placeholder="type something here">
+
+
+    <script>
+
+
+        const inputBox = document.querySelector("#inputBox");
+ 
+
+        // - - - - - Key Down Event - - - - - - - - - - 
+
+        inputBox.addEventListener("keydown", function(event) {          // event object se keyboard event ki information milti hai
+            console.log("key pressed");                                 // keyboard se key press karne par keydown event trigger hota hai
+        });
+
+
+        // - - - - - Key Up Event - - - - - - - - - - 
+
+        inputBox.addEventListener("keyup", function(event) {           // keyboard se key release karne par keyup event trigger hota hai
+            console.log("key released");
+        });
+
+
+        // - - - - - event.key - - - - - - - - - - 
+
+        inputBox.addEventListener("keydown", function(event) {          
+            console.log("key value:", event.key);                       // event.key se press ki hui key ki actual value pata chalti hai
+        });
+
+
+        // - - - - - event.code - - - - - - - - - - 
+
+        inputBox.addEventListener("keydown", function(event) {          
+            console.log("key code:", event.code);                       // event.code se keyboard par key ki physical position pata chalti hai
+        });
+
+    </script>
+
+</body>
+</html>
