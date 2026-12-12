@@ -1,1 +1,63 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Input Events</title>
+</head>
+<body>
+
+    <h1>JavaScript Input Events</h1>
+
+    <input type="text" id="inputBox" placeholder="Enter your name">
+
+    <p id="output"></p>
+
+
+    <script>
+
+
+        const inputBox = document.querySelector("#inputBox");
+        const output = document.querySelector("#output");
+
+
+        // - - - - - Input Event - - - - - - - - - - 
+
+        inputBox.addEventListener("input", function() {          // input field me har baar value change hone par input event trigger hota hai
+            console.log("input:", inputBox.value);
+        });
+
+
+        // - - - - - Change Event - - - - - - - - - - 
+
+        inputBox.addEventListener("change", function() {            // input ki value change karke field se bahar jaane par change event trigger hota hai
+            console.log("value changed:", inputBox.value);
+        });
+
+
+        // - - - - - Focus Event - - - - - - - - - - 
+
+        inputBox.addEventListener("focus", function() {          // input box par click karke se focus event trigger hota hai
+            console.log("input focuced!");
+        });
+
+
+        // - - - - - Blur Event - - - - - - - - - - 
+
+        inputBox.addEventListener("blur", function() {          // input box se bahar click karne par blur event trigger hota hai
+            console.log("input focus removed!");
+        });
+
+
+        // - - - - - Input Value - - - - - - - - - - 
+
+        inputBox.addEventListener("input", function() {          // input field ki current value ko paragraph mein show karna
+            output.textContent = inputBox.value;
+        });
+
+    </script>
+
+</body>
+</html>
+
