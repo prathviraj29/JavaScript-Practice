@@ -1,1 +1,81 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Event Object</title>
+</head>
+<body>
+
+    <h1>JavaScript Event Object</h1>
+
+    <button id="clickBtn">click Me</button>
+
+    <div id="parent">
+        Parent Element
+        <button id="child">child Button</button>
+    </div>
+
+    <a href="https://www.google.com" id="link">open google</a>
+
+    <script>
+
+
+        // - - - - - Event Object - - - - - - - - - - 
+
+        const clickBtn = document.querySelector("#clickBtn");
+
+        clickBtn.addEventListener("click", function(event) {           // event Object se event ki information milti hai
+            console.log(event);
+        });
+
+
+        // - - - - - event.target - - - - - - - - - - 
+
+        clickBtn.addEventListener("click", function(event) {          // event.target se pata chalta hai ki event kis element par hua
+            console.log("target:", event.target);
+        });
+
+
+        // - - - - - event.currentTarget - - - - - - - - - - 
+
+        const parent = document.querySelector("#parent");
+
+        parent.addEventListener("click", function(event) {    
+            console.log("current target:", event.currentTarget);          // event.currentTarget se pata chalta hai ki event listener kis element par attached hai
+        });
+
+
+        // - - - - - event.type - - - - - - - - - - 
+
+        clickBtn.addEventListener("dblclick", function(event) {          
+            console.log("event type:", event.type);                      // event.type se pata chalta hai ki kaunsa event trigger hua hai
+        });
+
+
+        // - - - - - event.preventDefault() - - - - - - - - - - 
+
+        const link = document.querySelector("#link");
+
+        link.addEventListener("click", function(event) {
+            event.preventDefault();                               // preventDefault() se element ka default action hone se ruk jata hai
+            console.log("default action prevented!");
+        });
+
+
+        // - - - - - event.stopPropagation() - - - - - - - - - - 
+
+        const child = document.querySelector("#child");
+
+        child.addEventListener("click", function(event) {
+            event.stopPropagation();                               // stopPropagation() se child element ka event parent element tak pahunchne se ruk jata hai
+            console.log("child button clicked!");
+        });
+
+
+    </script>
+
+</body>
+</html>
+
