@@ -1,1 +1,87 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Event Propagation</title>
+</head>
+<body>
+
+    <h1>JavaScript Event Propagation</h1>
+
+    <div id="grandparent" style="padding: 30px; background-color: lightblue;">
+        Grandparent Element
+
+        <div id="parent" style="padding: 30px; background-color: lightgreen;">
+            Parent Element
+
+            <button id="child">click Me</button>
+        </div>
+    </div>
+
+    <script>
+
+
+        const grandparent = document.querySelector("#grandparent");
+        const parent = document.querySelector("#parent");
+        const child = document.querySelector("#child");
+
+
+        // - - - - - Event Propagation - - - - - 
+
+        // event propagation mein event ek element se doosre related elements tak travel karta hai
+
+
+        // - - - - - Event Bubbling - - - - - - - - - -
+
+        // event bubbling mein event child element se parent element ki taraf propagate hota hai
+
+        child.addEventListener("click", function() {
+            console.log("child clicked");
+        });
+
+        parent.addEventListener("click", function() {
+            console.log("parent clicked");
+        });
+
+        grandparent.addEventListener("click", function() {
+            console.log("grandparent clicked");
+        });
+
+
+        // - - - - - Event Capturing - - - - - - - - - -
+
+        // event capturing mein event parent element se child element ki taraf propagate hota hai
+
+        grandparent.addEventListener("click", function() {
+            console.log("grandparent capturing");
+        }, true);
+
+        parent.addEventListener("click", function() {
+            console.log("parent capturing");
+        }, true);
+
+        child.addEventListener("click", function() {
+            console.log("child capturing");
+        }, true);
+
+
+        // - - - - - addEventListener() Capture Option - - - - - 
+
+        // addEventListener() ka third argument true dene se capturing phase mein listener execute hota hai
+
+
+        // - - - - - stopPropagation() - - - - - - - - - -
+
+        child.addEventListener("click", function(event) {
+            event.stopPropagation();                               // stopPropagation() se event ka parent elements tak propagate hona ruk jata hai
+            console.log("propagation stopped");
+        });
+        
+
+    </script>
+
+</body>
+</html>
+
