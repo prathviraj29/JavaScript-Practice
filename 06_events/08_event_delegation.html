@@ -1,1 +1,69 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Event Delegation</title>
+</head>
+<body>
+
+    <h1>JavaScript Event Delegation</h1>
+
+    <ul id="parent">
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JavaScript</li>
+        <li>React</li>
+        <li>Node.js</li>
+    </ul>
+
+    <script>
+
+
+        // - - - - - Event Delegation - - - - - 
+
+        // event delegation me parent element par ek event listener lagakar child elements ke events handle karte hain
+
+
+        // - - - - - Event Delegation using Parent Element - - - - - - - - - - 
+
+        const parent = document.querySelector("#parent");
+
+        parent.addEventListener("click", function(event) {
+
+            console.log("parent clicked");
+
+        });
+
+
+        // - - - - - event.target in Event Delegation - - - - - - - - - - 
+
+        // event.target se pata chalta hai ki parent ke andar kis child element par click hua
+
+        parent.addEventListener("click", function(event) {
+
+            console.log("clicked element:", event.target);
+
+        });
+
+
+        // - - - - - Handling Multiple Child Elements - - - - - - - - - - 
+
+        // ek hi event listener se multiple child elements ke clicks handle kar sakte hain
+
+        parent.addEventListener("click", function(event) {
+
+            if (event.target.tagName === "LI") {
+                console.log("selected:", event.target.textContent);
+            }
+
+        });
+
+        // event delegation se multiple child elements ke liye alag-alag listeners lagane ki zarurat nahi hoti
+
+
+    </script>
+
+</body>
+</html>
