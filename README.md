@@ -77,6 +77,16 @@ JavaScript-Practice/
 │   ├── 05_dom_traversal.html
 │   └── 06_dom_create_remove.html
 │
+├── 06_events/
+│   ├── 01_event_intro.html
+│   ├── 02_event_listeners.html
+│   ├── 03_mouse_events.html
+│   ├── 04_keyboard_events.html
+│   ├── 05_input_events.html
+│   ├── 06_event_object.html
+│   ├── 07_event_bubbling_capturing.html
+│   └── 08_event_delegation.html
+│
 └── README.md
 ```
 
