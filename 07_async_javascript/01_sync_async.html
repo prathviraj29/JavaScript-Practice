@@ -1,1 +1,104 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synchronous vs Asynchronous JavaScript</title>
+</head>
+<body>
+
+    <h1>Synchronous vs Asynchronous JavaScript</h1>
+
+    <button id="syncBtn">run synchronous code</button>
+
+    <button id="asyncBtn">run asynchronous code</button>
+
+    <button id="blockingBtn">blocking</button>
+
+    <button id="nonBlockingBtn">non-blocking</button>
+
+    <script>
+
+
+        // - - - - - Synchronous JavaScript - - - - - - - - - - 
+
+        // synchronous JS me code line by line execute hota hai, ek task complete hone ke baad hi next task execute hota hai
+
+        const syncBtn = document.querySelector("#syncBtn");
+
+        syncBtn.addEventListener("click", function() {
+
+            console.log("task 1");
+
+            console.log("task 2");
+
+            console.log("task 3");
+
+        });
+
+
+        // - - - - - Asynchronous JavaScript - - - - - - - - - - 
+
+        // asynchronous JS me time-consuming operations ke complete hone ka wait kiye bina hi JS baki ka code execute kar sakti hai
+
+        const asyncBtn = document.querySelector("#asyncBtn");
+
+        asyncBtn.addEventListener("click", function() {
+
+            console.log("task 1");
+
+            setTimeout(function() {             // setTimeout() callback ko given time ke baad execute karne ke liye schedule karta hai
+                console.log("task 2");
+            }, 2000);
+
+            console.log("task 3");
+
+        });
+
+
+        // - - - - - Blocking Operation - - - - - - - - - -
+
+        // blocking operation complete hone tak JS ke aage ke execution ko rok deta hai
+
+        const blockingBtn = document.querySelector("#blockingBtn");
+
+        blockingBtn.addEventListener("click", function() {
+
+            console.log("task 1");
+
+            const start = Date.now();                    // ye loop 3 seconds tak JavaScript ke main thread ko busy rakhega
+
+            while (Date.now() - start < 3000) {
+                // waiting
+            }
+
+            console.log("task 2");
+            console.log("task 3");
+
+        });
+
+
+        // - - - - - Non-Blocking Operation - - - - - - - - - -
+
+        // non-blocking operation wait karte time JS ko dusra code execute karne deta hai
+
+        const nonBlockingBtn = document.querySelector("#nonBlockingBtn");
+
+        nonBlockingBtn.addEventListener("click", function() {
+
+            console.log("task 1");
+
+            setTimeout(function() {             // timer schedule hota hai aur JS aage ka code execute karti rehti hai
+                console.log("task 2");
+            }, 3000);
+
+            console.log("task 3");
+
+        });
+
+    </script>
+
+</body>
+</html>
+
