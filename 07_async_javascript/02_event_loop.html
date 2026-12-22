@@ -1,1 +1,67 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Event Loop</title>
+</head>
+<body>
+
+    <h1>JavaScript Event Loop</h1>
+
+    <button id="runBtn">run event loop</button>
+
+
+    <script>
+
+        // - - - - - Call Stack - - - - - - - - - -
+
+        // Call Stack track karta hai ki kaunsa function execute ho raha hai, ye LIFO (Last In, First Out) principle follow karta hai
+
+        function first() {
+            console.log("First Function");
+        }
+
+        function second() {
+            first();
+            console.log("Second Function");
+        }
+
+        second();
+
+
+        // - - - - - Web APIs - - - - - 
+
+        // Web APIs browser ki built-in functionalities hoti hai jo JavaScript ko extra features provide karati hai
+
+
+        // - - - - - Callback Queue - - - - -
+
+        // timer complete hone ke baad setTimeout() ka callback Callback Queue me wait karta hai
+        // Callback Queue me callbacks apne execution turn ka wait karte hai
+
+
+        // - - - - - Event Loop - - - - - - - - - -
+
+        // event Loop continuously check karta hai ki Call Stack empty hai ya nahi, call Stack empty hone par queued callback ko execution ke liye bhejta hai
+
+        const runBtn = document.querySelector("#runBtn");
+
+        runBtn.addEventListener("click", function() {
+
+            console.log("task 1");
+
+            setTimeout(function() {
+                console.log("task 2");
+            }, 2000);
+
+            console.log("task 3");
+
+        });
+
+    </script>
+
+</body>
+</html>
+
