@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Asynchronous Callbacks</title>
+</head>
+<body>
+
+    <h1>JS Asynchronous Callbacks</h1>
+
+    <button id="syncBtn">synchronous callback</button>
+
+    <button id="asyncBtn">asynchronous callback</button>
+
+
+    <script>
+
+
+        // - - - - - Synchronous Callback - - - - - - - - - - 
+
+        // synchronous callback function ko call karte hi execute kiya jata hai, jab tak callback complete nahi hota, uske baad ka code execute nahi hota
+
+        const syncBtn = document.querySelector("#syncBtn");
+
+        syncBtn.addEventListener("click", function() {
+
+            function greet(callback) {
+                console.log("Hello");
+
+                callback();          // message function ko callback ke roop mein execute kar rahe hain
+            }
+
+            function message() {
+                console.log("Welcome!");
+            }
+
+            greet(message);          // message function ko greet() mein pass kar rahe hain
+
+        });
+
+
+        // - - - - - Asynchronous Callback - - - - - - - - - - 
+
+        // asynchronous callback baad me execute hota hai, jab scheduled operation ka time complete ho jata hai, is dauran JavaScript baaki code execute karti rehti hai
+
+        const asyncBtn = document.querySelector("#asyncBtn");
+
+        asyncBtn.addEventListener("click", function() {
+
+            console.log("task 1");
+
+            setTimeout(function() {             // setTimeout() callback ko 2 seconds baad execute karne ke liye schedule karta hai
+                console.log("task 2");
+            }, 2000);
+
+            console.log("task 3");          // callback ka wait kiye bina execute ho jata hai
+
+        });
+
+
+    </script>
+
+</body>
+</html>
+
