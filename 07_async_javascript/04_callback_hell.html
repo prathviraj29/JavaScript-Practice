@@ -1,1 +1,55 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Callback Hell</title>
+</head>
+<body>
+
+    <h1>callback hell</h1>
+
+    <button id="startBtn">start process</button>
+
+    <script>
+
+
+        const startBtn = document.querySelector("#startBtn");
+
+        // - - - - - Callback Hell Example - - - - - - - - - -
+
+        // callback Hell tab hota hai jab ek callback ke andar dusra callback aur uske andar tisra callback likha jata hai
+        // Is tarah ki nested structure se code difficult to read or maintain ho jata hai
+
+        startBtn.addEventListener("click", function() {
+
+            console.log("task 1 started");
+
+            setTimeout(function() {           // setTimeout() task 1 ko 1 second baad complete karta hai,Uska callback execute hone ke baad hi Task 2 start hota hai
+
+                console.log("task 1 completed");
+                console.log("task 2 started");
+
+                setTimeout(function() {          // task 2 complete hone ke baad task 3 start hota hai, iske liye ek aur callback ke andar setTimeout() use kiya hai
+
+                    console.log("task 2 completed");
+                    console.log("task 3 started");
+
+                    setTimeout(function() {
+
+                        console.log("task 3 completed");             // task 3 complete hone ke baad final message print hota hai
+                        console.log("all Tasks completed");          // multiple nested callbacks code ko complex bana dete hai
+
+                    }, 1000);
+
+                }, 1000);
+
+            }, 1000);
+
+        });
+
+    </script>
+</body>
+</html>
+
