@@ -1,1 +1,53 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Promises</title>
+</head>
+<body>
+
+    <h1>JavaScript Promises</h1>
+
+    <button id="promiseBtn">create promise</button>
+
+    <script>
+
+        const promiseBtn = document.querySelector("#promiseBtn");
+
+        // - - - - - Creating a Promise - - - - - - - - - -
+
+        // promise ek object hai jo asynchronous operation ka future result represent karta hai
+
+        promiseBtn.addEventListener("click", function() {
+
+            const myPromise = new Promise(function(resolve, reject) {
+
+                let taskCompleted = false;
+
+                if (taskCompleted) {                                  // task successful hone par resolve() call hota hai, isse promise fulfilled state mein chala jata hai
+                    resolve("task completed successfully!");          
+                } else {
+                    reject("task failed!");           // task fail hone par reject() call hota hai, isse promise rejected state mein chala jata hai
+                }                                     
+
+            });
+
+            // - - - - - Handling Promise Result - - - - - - - - - -
+
+            myPromise
+                .then(function(result) {          // then() fulfilled Promise ka result handle karta hai
+                    console.log(result);          
+                })
+                .catch(function(error) {          // catch() rejected Promise ka error handle karta hai
+                    console.log(error);           
+                });
+
+        });
+
+    </script>
+
+</body>
+</html>
+
