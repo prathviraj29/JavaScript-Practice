@@ -1,1 +1,135 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Promise Chaining</title>
+</head>
+<body>
+
+    <h1>Promise Methods and Chaining</h1>
+
+    <button id="successBtn">success promise</button>
+    <button id="errorBtn">error promise</button>
+
+    <script>
+
+
+        const successBtn = document.querySelector("#successBtn");
+        const errorBtn = document.querySelector("#errorBtn");
+
+
+        // - - - - - .then() Method - - - - - - - - - -
+
+        // .then() fulfilled Promise ka result handle karta hai, resolve() se pass ki gayi value .then() ke callback me milti hai
+
+        successBtn.addEventListener("click", function() {
+
+            const myPromise = new Promise(function(resolve, reject) {
+
+                resolve("task completed successfully!");
+
+            });
+
+            myPromise.then(function(result) {
+
+                console.log(result);
+
+            });
+
+        });
+
+
+        // - - - - - .catch() Method - - - - - - - - - -
+
+        // .catch() rejected Promise ke error ko handle karta hai, reject() se pass kiya gaya error .catch() ke callback me milta hai
+
+        errorBtn.addEventListener("click", function() {
+
+            const myPromise = new Promise(function(resolve, reject) {
+
+                reject("something went wrong!");
+
+            });
+
+            myPromise.catch(function(error) {
+
+                console.log(error);
+
+            });
+
+        });
+
+
+        // - - - - - .finally() Method - - - - - - - - - -
+
+        // .finally() promise settle hone ke baad execute hota hai, ye Promise fulfilled ho ya rejected, dono situations me execute hota hai
+
+        const finalPromise = new Promise(function(resolve, reject) {
+
+            resolve("operation successful!");
+
+        });
+
+        finalPromise
+
+            .then(function(result) {
+
+                console.log(result);
+
+            })
+
+            .catch(function(error) {
+
+                console.log(error);
+
+            })
+
+            .finally(function() {
+
+                console.log("Promise process finished!");
+
+            });
+
+
+        // - - - - - Promise Chaining - - - - - - - - - -
+
+        // promise chaining me multiple .then() methods ko sequence me connect karte hai, ek .then() se return hui value next .then() ko milti hai
+        // isse asynchronous tasks ko step by step execute kar sakte hai
+
+        const chainPromise = new Promise(function(resolve, reject) {
+
+            resolve(10);
+
+        });
+
+        chainPromise
+
+            .then(function(result) {
+
+                console.log("first result:", result);  // 10
+
+                return result * 2;          // current result ko double karke next .then() ko return kar rahe hai
+
+            })
+
+            .then(function(result) {
+
+                console.log("second result:", result);  // 20
+
+                return result + 5;          // previous result me 5 add karke next .then() ko return kar rahe hai
+
+            })
+
+            .then(function(result) {
+
+                console.log("final result:", result);  // 25
+
+            });
+
+    </script>
+
+</body>
+</html>
+
